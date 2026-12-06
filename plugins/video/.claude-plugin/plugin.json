@@ -1,0 +1,19 @@
+{
+  "name": "yalla-video",
+  "version": "0.3.0",
+  "description": "صنّاع المحتوى والمونتير: قصة وحوار لأي فكرة، فيديو ريلز جاهز ببراندك، ومونتاج لفيديوهاتك. Stories with dialogue, finished reels, and editing your own footage.",
+  "author": {
+    "name": "Yallabit"
+  },
+  "repository": "https://github.com/mohamedabuassi99/yallabit",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "reels",
+    "story",
+    "script",
+    "dialogue",
+    "editing",
+    "arabic"
+  ]
+}

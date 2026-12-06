@@ -1,13 +1,35 @@
 ---
 name: yalla
-description: One command from idea to a finished, post-ready vertical video for ANY project, product, service or idea — learns the brand, writes the story, builds the MP4, and hands back a cover image plus a ready caption and hashtags. Use when the user says "/yalla", «يلا», «سوّ لي فيديو», «ابغى ريلز عن…», "make me a video/reel/TikTok about…", or gives an idea, prompt, logo, brand file or screenshots and wants a video out of it without steering each step.
+description: The start button for everyone — creators, travellers, shops, services, websites, apps. Figures out what the user wants (edit their own footage into a reel or long video, make a promo video, write a story or skit with dialogue, design posts or photo stories, a logo, or check a design) and runs the right Yallabit skill end-to-end with one short intake. Also runs the full idea → post-ready promo video pipeline. Use when the user says "/yalla", «يلا», «سوّ لي فيديو», «ابغى ريلز عن…», «عندي مقاطع من رحلتي», «وش أقدر أسوي؟», "make me a video/reel/TikTok about…", or isn't sure which skill to use.
 ---
 
-# yalla — idea in, post-ready video out
+# yalla — tell me what you have, get finished content
 
-You run the whole pipeline yourself: **brand-scan → story → reel → post kit**. The user should only have to answer one message, pick one hook, and watch the result.
+## 0. Route first (don't ask "which skill")
+
+Read the request and what's attached, then pick:
+
+| The user has / wants | Run |
+|---|---|
+| A folder of their own clips/photos (trip, event, vlog, shoot) → reel, long video, highlights | **video-edit** |
+| Their photos → photo stories, carousel, single post, thumbnail | **post** (design pack) |
+| An app, product, service or idea → promo video with screens, captions, sound | the **promo pipeline** below (story → reel) |
+| A story, skit, drama, comedy, kids episode or script with dialogue | **story** (it writes everything), then **reel** story mode to animate it, if they want a video |
+| A logo, icon or favicon | **logo** (design pack) |
+| "Check my design / is this readable" | **design-check** (design pack) |
+| Code: bugs, speed, security, commit | **bug-hunt** / **speed** / **security-audit** / **commit** (dev pack) |
+
+- Several at once ("I filmed my trip, want everything") → do them in order: video-edit (reel → long) → post (stories + carousel) → captions. Use one intake for all.
+- Not sure what they want → show this menu in 4 short lines, in their language, and let them pick a number.
+- A design or dev skill not installed → give the one install line from the README (`/plugin install yalla-design@yallabit`) and continue with what you can.
 
 Speak the user's language (Saudi white dialect if they write Arabic). Keep every message to them short.
+
+---
+
+# Promo pipeline — idea in, post-ready video out
+
+You run the whole pipeline yourself: **brand-scan → story → reel → post kit**. The user should only have to answer one message, pick one hook, and watch the result.
 
 ## 1. Intake — one message, then wait
 Read what's already there first (project files, `.claude/brand/BRAND.md`, `story.md`, anything attached). Then ask **only for what's missing**, numbered, in one message:

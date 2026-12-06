@@ -32,3 +32,31 @@ Pick one per video. Each has a shape (beats) and a matching reel device.
 7. Read every line out loud. Anything that sounds like a translation → rewrite.
 8. One CTA. The end card uses the project's logo for dark backgrounds.
 9. Format differs from the project's last story.
+
+## Narrative formats
+
+| Format | Shape | Good for |
+|---|---|---|
+| **Skit / POV** | normal moment · something goes wrong · escalation · twist | relatable comedy, brand skits |
+| **Two-person sketch** | A wants X · B blocks · 3 attempts · the third flips | comedy, couples, coworkers |
+| **Mini drama** | quiet start · problem · decision · consequence · last image | emotional stories, causes |
+| **Kids story** | hero + friendly problem · try 1 fails · try 2 fails · smart idea works · lesson shown | kids channels, education |
+| **Twist ending** | set up a clear expectation · let it run · flip in the last 3 s | shares and rewatches |
+| **Series episode** | recap line · new problem · running joke · cliffhanger | channels with recurring characters |
+
+## Talk formats
+
+| Format | Shape | Good for |
+|---|---|---|
+| **3 things** | promise · 1 · 2 · best last · ask | tips, lists |
+| **Myth vs fact** | «الكل يقول…» · flip · proof · ask | wrong beliefs |
+| **Story-time** | «مرة صار لي…» · build · lesson | personal channels |
+| **How-to** | result first · steps · common mistake · ask | tutorials |
+
+## Narrative checklist (run yourself)
+1. You can say the story in the one «يبي / بس / فـ / وبالنهاية» line.
+2. The first line works with no context.
+3. Each character sounds different.
+4. Every scene changes something; cut the ones that don't.
+5. The ending pays off something set up earlier.
+6. Read the dialogue out loud: nothing sounds translated.

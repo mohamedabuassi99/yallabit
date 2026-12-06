@@ -1,0 +1,19 @@
+{
+  "name": "yalla-design",
+  "version": "0.3.0",
+  "description": "للمصممين: لوقو من الفكرة للملفات النهائية، بوستات وكاروسيل للسوشال، ومراجعة تصميم. Logos, social posts and design reviews in your brand.",
+  "author": {
+    "name": "Yallabit"
+  },
+  "repository": "https://github.com/mohamedabuassi99/yallabit",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "logo",
+    "branding",
+    "social-media",
+    "posts",
+    "carousel",
+    "arabic"
+  ]
+}

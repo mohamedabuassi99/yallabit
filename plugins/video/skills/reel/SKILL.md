@@ -1,6 +1,6 @@
 ---
 name: reel
-description: Make a finished vertical video (1080×1920 MP4) or a 4:5 post (1080×1350 JPEG) for ANY project in that project's own brand — its logo, colours, fonts and tone are picked up automatically from .claude/brand/BRAND.md (made by brand-scan) — with real app screens, short Saudi-dialect captions, sound effects and an optional Arabic or English voice-over, rendered locally from HTML scenes. Use when the user asks for a video, reel, TikTok/Snap/Shorts ad, promo or demo of a product or feature ("سوّ فيديو", "ريلز عن ميزة…", "إعلان سناب"), in Arabic or English.
+description: Make a finished vertical video (1080×1920 MP4) or a 4:5 post (1080×1350 JPEG) — an app or product promo, an idea with no screens, or a story with characters and dialogue from the story skill — for ANY project in that project's own brand — its logo, colours, fonts and tone are picked up automatically from .claude/brand/BRAND.md (made by brand-scan) — with real app screens, short Saudi-dialect captions, sound effects and an optional Arabic or English voice-over, rendered locally from HTML scenes. Use when the user asks for a video, reel, TikTok/Snap/Shorts ad, promo or demo of a product or feature ("سوّ فيديو", "ريلز عن ميزة…", "إعلان سناب"), in Arabic or English.
 ---
 
 # reel
@@ -24,15 +24,16 @@ Before building, check you have the material. **Whatever you can't find, ask for
 | Screens of the flow | `assets/app/`, golden tests, Playwright, the running app | «ارسل سكرين شوتس للخطوات، أو سجّل الشاشة وأنا أقص منها» |
 | Logo for dark bg + icon | BRAND.md | «ارسل اللوقو PNG شفاف أو SVG (ونسخة للخلفية الغامقة إن وجدت)» |
 | Product photos / real images (for non-app products) | project `assets/`, `public/` | «عندك صور للمنتج أو المكان؟» |
-| Style reference | — | «فيه فيديو يعجبك أسلوبه؟ ارسل الرابط أو الملف» |
+| Style reference (always ask once) | — | «فيه فيديو يعجبك أسلوبه؟ ارسل الملف أو رابط يوتيوب/تيك توك/انستا» |
 | Numbers, prices, claims | BRAND.md → Claims | «فيه رقم أو سعر مسموح نعرضه؟» |
 | CTA + where it goes | BRAND.md / story.md | «وش تبي الناس تسوي بالنهاية؟ وين بينزل الفيديو؟» |
 | Voice-over? | BRAND.md → Voice | «تبي صوت يحكي؟ عربي ولا إنجليزي؟ رجّال ولا بنت؟ لهجة سعودية ولا فصحى؟» (default: no voice) |
 | Images BRAND.md marks «صور غير مؤكدة» | BRAND.md | «هالصورة لكم ولا ستوك؟» — don't use it until they answer |
 
 - Screen recording sent → pull frames: `ffmpeg -i rec.mov -vf "fps=2,scale=704:-2" assets/app/rec-%03d.png`, pick the clean ones.
-- Reference video sent → sample it (`ffmpeg -i ref.mp4 -vf fps=1 ref-%02d.jpg`), look, and copy its **pace and devices**, never its words, characters or look.
+- Reference video or link sent → `python3 "${CLAUDE_PLUGIN_ROOT}/tools/ref_study.py" "<file or link>" --out <scratchpad>/ref` gives cuts per 10 s, `hook.jpg` and `shots.jpg`. Open both, match its **pace and devices**, never its words, characters, music or look.
 - No screens at all and the user has none → **idea mode** (§ Idea mode). Say so before you build.
+- A story with characters and dialogue (`story.md` has «## الشخصيات») → **story mode** (§ Story mode). Don't ask the user for pictures of the characters: draw them.
 - Only if the user says «كمّل» / "just do it": use what you have, write the gaps as **افتراضات** in your reply.
 
 ## 1. Hard rules
@@ -149,6 +150,16 @@ For an idea, a service, a channel, a tip, an offer — anything without screens.
 - Build from: kinetic captions, the icon set as big hero shapes, the logo, stat cards, money, and any photos/videos the user sent (`.shot` works with any image; `<video>` works too).
 - Ask first for images, product photos, clips or a reference video. Use idea mode with only icons and type when the user has nothing to send, and say so.
 - Same rules otherwise: hook in 1–2 s, one idea per beat, end card + one CTA, claims only from the user.
+
+## Story mode (characters + dialogue)
+For `story.md` files in narrative mode (skits, kids stories, drama, POV). Never ask the user to supply the dialogue or character pictures: the story has the dialogue, you draw the cast.
+- **Cast:** one `.guy` per character with a fixed side (`l`/`r`) and look for the whole video; mood per line (`data-mood`). Need a new look → copy a character in `common.css` and change clothes/colours, same style.
+- **Dialogue:** each line = a speech bubble on the speaker (`<div class="guy … " data-t="…">الكلام</div>`) timed from the scene's time range; ≤ 7 words per bubble, split longer lines over two bubbles.
+- **Places:** a simple backdrop per scene from shapes, gradients and the icon set (kitchen = mug + window, office = laptop + lamp). Photos the user sent work as backdrops in `.shot`.
+- **Image generation:** if this session has an image-generation tool connected, you may offer it for backdrops or a cover (say the cost if it shows one). Never required.
+- **Voice:** dialogue reads best with a voice per character (`references/voice.md`, one voice id per speaker). No voice → bubbles + captions carry it.
+- **Shots:** follow the story's «اللقطة» notes with `.cam` zooms (close-up = zoom ×1.6 on the face), whip cuts between places, a beat of silence before the punchline.
+- End: the story's last line, then the end card only if the story has a CTA.
 
 ## Variety (pick one per video, say which)
 Options:

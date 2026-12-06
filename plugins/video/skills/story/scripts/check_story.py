@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""check_story.py: lint a story.md written from the story skill template.
+"""check_story.py: lint a story.md written from any story skill template.
 
+Finds the mode itself: promo (beats table), narrative (## الشخصيات + ### scenes
+with dialogue), talk (## النص + ### timed sections).
 Usage: python3 check_story.py story.md [--en]
 Exit 0 = no ❌ (warnings allowed), 1 = has ❌, 2 = can't read/parse.
 Dependency-free.
@@ -50,6 +52,11 @@ def main():
     except OSError as e:
         print(f"can't read: {e}")
         return 2
+
+    if re.search(r"^##\s*الشخصيات", text, re.M):
+        return check_scripted(text, "narrative")
+    if re.search(r"^##\s*النص\s*$", text, re.M):
+        return check_scripted(text, "talk")
 
     bad, warn, ok = [], [], []
 
@@ -165,7 +172,10 @@ def main():
     if re.search(r"<[^>\n]{2,40}>", "\n".join(b["text"] + b["voice"] + b["screen"] for b in beats)):
         bad.append("فيه خانات <…> ما تعبّت في جدول المشاهد")
 
-    # report
+    return report(bad, warn, ok)
+
+
+def report(bad, warn, ok):
     if bad:
         print(f"❌ {len(bad)} لازم تنصلح" + (f" · ⚠️ {len(warn)} تستاهل نظرة" if warn else ""))
     elif warn:
@@ -179,6 +189,123 @@ def main():
     for x in ok:
         print("  ✓", x)
     return 1 if bad else 0
+
+
+TIME = r"(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)"
+LINE = re.compile(r"^\*\*([^*:]+?):\*\*\s*(.+)$")
+
+
+def check_scripted(text, mode):
+    bad, warn, ok = [], [], []
+    fusha = bool(re.search(r"اللهجة:\**\s*.*فصحى", text))
+    chars = set()
+    if mode == "narrative":
+        m = re.search(r"##\s*الشخصيات\s*\n(.+?)(?:\n##\s|\Z)", text, re.S)
+        for line in (m.group(1) if m else "").splitlines():
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if line.strip().startswith("|") and cells and cells[0] and not re.match(r"^[-:]+$|^الاسم$", cells[0]):
+                chars.add(cells[0])
+        if not chars:
+            bad.append("جدول الشخصيات فاضي")
+        elif any(c.startswith("<") for c in chars):
+            bad.append("جدول الشخصيات فيه خانات <…> ما تعبّت")
+
+    # sections: ### headers that contain a time range
+    scenes, cur = [], None
+    for line in text.splitlines():
+        if line.startswith("### "):
+            m = re.search(TIME, line)
+            cur = dict(title=line[4:].strip(), a=float(m.group(1)), b=float(m.group(2)), lines=[], cap="") if m else None
+            if cur:
+                scenes.append(cur)
+            continue
+        if line.startswith("## "):
+            cur = None
+            continue
+        if not cur or not line.strip():
+            continue
+        lm = LINE.match(line.strip())
+        if lm:
+            who, said = lm.group(1).strip(), lm.group(2)
+            if who in ("اللقطة", "الصوت"):
+                continue
+            if who == "على الشاشة":
+                cur["cap"] = said
+                continue
+            cur["lines"].append((who, said))
+        elif mode == "talk" and not line.strip().startswith(("[", ">", "-", "|")):
+            cur["lines"].append(("", line.strip()))
+
+    if not scenes:
+        print("❌ ما لقيت مشاهد بوقت (العنوان لازم فيه وقت مثل ### مشهد 1 · البيت · 0-4)")
+        return 2
+
+    total = scenes[-1]["b"]
+    if total < 8:
+        bad.append(f"الطول {total:g}s: قصير مرة")
+    elif total > 900:
+        warn.append(f"الطول {total:g}s: فوق 15 دقيقة، تأكد إنه مقصود")
+    else:
+        ok.append(f"الطول {total:g}s · {len(scenes)} مشاهد")
+    if scenes[0]["a"] != 0:
+        bad.append("أول مشهد لازم يبدأ من 0")
+    for p, q in zip(scenes, scenes[1:]):
+        if abs(q["a"] - p["b"]) > 0.05:
+            bad.append(f"«{p['title']}» → «{q['title']}»: فجوة أو تداخل ({p['b']:g} ↔ {q['a']:g})")
+
+    speakers = set()
+    for sc in scenes:
+        d = sc["b"] - sc["a"]
+        if d <= 0:
+            bad.append(f"«{sc['title']}»: الوقت غلط")
+            continue
+        spoken = " ".join(re.sub(r"\(\*?[^)]*\*?\)", " ", t) for _, t in sc["lines"])
+        n = len(words(spoken))
+        if n / d > WORDS_PER_SEC + 0.9:
+            bad.append(f"«{sc['title']}»: {n} كلمة في {d:g}s، سريع مرة (قصّر الكلام أو طوّل المشهد)")
+        if sc["cap"] and len(words(sc["cap"])) > 7:
+            bad.append(f"«{sc['title']}»: نص الشاشة «{sc['cap']}» أكثر من 7 كلمات")
+        for who, said in sc["lines"]:
+            if who:
+                speakers.add(who)
+            if len(words(said)) > 30:
+                warn.append(f"«{sc['title']}»: سطر طويل ({len(words(said))} كلمة) — قسّمه")
+        if mode == "narrative" and not sc["lines"] and d > 4:
+            warn.append(f"«{sc['title']}»: {d:g}s بدون كلام — تأكد إن اللقطة تحكي")
+
+    if mode == "narrative" and chars:
+        extra = {s for s in speakers if s not in chars and not s.startswith("<")}
+        if extra:
+            bad.append("متكلمين مو في جدول الشخصيات: " + "، ".join(sorted(extra)))
+        silent = chars - speakers
+        if silent:
+            warn.append("شخصيات ما تكلمت: " + "، ".join(sorted(silent)))
+
+    first = scenes[0]
+    opening = (first["cap"] + " " + " ".join(t for _, t in first["lines"][:1])).lower()
+    if any(g in opening for g in GREETING_HOOK):
+        bad.append("البداية تحية أو «في هذا الفيديو» — ابدأ من وسط الحدث أو بالسؤال")
+    if first["b"] - first["a"] > 6 and total <= 90:
+        warn.append(f"أول مشهد {first['b'] - first['a']:g}s — للريلز خلّ الهوك ≤ 3–4 ث")
+
+    alltext = " ".join(t for sc in scenes for _, t in sc["lines"]) + " " + " ".join(sc["cap"] for sc in scenes)
+    m = re.search(r"##\s*كابشن المنشور\s*\n(.+?)(?:\n##|\Z)", text, re.S)
+    if m:
+        alltext += " " + m.group(1)
+    low = alltext.lower()
+    for h in HYPE:
+        if h.lower() in low:
+            bad.append(f"كلمة مبالغة: «{h}»")
+    if not fusha:
+        for st, fix in STIFF.items():
+            if st.lower() in low and st not in ("السلام عليكم",):
+                warn.append(f"فصحى/حرفي: «{st.strip()}» ← {fix}")
+    if re.search(r"اكتب الحوار|حوار هنا|<line>|<spoken", text):
+        bad.append("فيه حوار ما انكتب — السكِل تكتب الحوار كامل")
+    body = "\n".join(t for sc in scenes for _, t in sc["lines"])
+    if re.search(r"<[^>\n]{2,40}>", body + " ".join(sc["title"] for sc in scenes)):
+        bad.append("فيه خانات <…> ما تعبّت في المشاهد")
+    return report(bad, warn, ok)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- size: 1080x1350 IG post · 1080x1080 square · 1080x1920 story · 1600x900 X · 1200x1500 / 1200x627 LinkedIn · 1280x720 YouTube thumb -->
+<meta name="size" content="1080x1350">
+<style>
+  :root{
+    --bg:#0E1116; --ink:#FFFFFF; --muted:rgba(255,255,255,.72); --accent:#FFB020;
+    --font:-apple-system,"SF Arabic","Geeza Pro","Noto Sans Arabic","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+    --W:1080px; --H:1350px; --pad:84px;            /* stories: --pad 96px and keep 250px clear top & bottom */
+  }
+  html,body{margin:0;width:var(--W);height:var(--H);overflow:hidden;background:var(--bg);font-family:var(--font);color:var(--ink)}
+  .photo{position:absolute;inset:0;background:center/cover no-repeat}
+  .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(0,0,0,.78) 100%)}
+  .frame{position:absolute;inset:var(--pad);display:flex;flex-direction:column;justify-content:flex-end;gap:22px}
+  .kicker{font-size:30px;font-weight:700;color:var(--accent);letter-spacing:.02em}
+  h1{margin:0;font-size:92px;line-height:1.08;font-weight:900}
+  p{margin:0;font-size:38px;line-height:1.45;color:var(--muted);max-width:30ch}
+  .tag{display:inline-flex;align-items:center;gap:12px;font-size:28px;font-weight:700;background:rgba(255,255,255,.14);
+       backdrop-filter:blur(10px);padding:12px 22px;border-radius:999px;align-self:flex-start}
+  .top{position:absolute;top:var(--pad);inset-inline:var(--pad);display:flex;justify-content:space-between;align-items:center;font-size:28px;font-weight:700}
+  .count{opacity:.8}
+  .logo{height:56px}
+  .swipe{position:absolute;bottom:40px;inset-inline-end:var(--pad);font-size:26px;opacity:.75}
+</style>
+</head>
+<body>
+  <div class="photo" style="background-image:url('../photos/IMG_0001.jpg')"></div>
+  <div class="shade"></div>
+  <div class="top"><span>@handle</span><span class="count">1/6</span></div>
+  <div class="frame">
+    <span class="tag">📍 المكان</span>
+    <div class="kicker">العنوان الصغير</div>
+    <h1>جملة قصيرة<br>تشد العين</h1>
+    <p>سطر يشرح ليش يكمل يقلّب — مو أكثر من سطرين.</p>
+  </div>
+  <div class="swipe">اسحب ←</div>
+</body>
+</html>

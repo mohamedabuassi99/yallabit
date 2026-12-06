@@ -4,24 +4,55 @@
     "name": "Yallabit"
   },
   "metadata": {
-    "description": "سكِلز عربية لـ Claude Code من يلا بِت."
+    "description": "سكِلز لـ Claude Code لكل الناس: صنّاع المحتوى، المصممين، والمبرمجين. Skills for creators, designers and developers.",
+    "version": "0.3.0"
   },
   "plugins": [
     {
-      "name": "yalla-reel",
-      "source": "./",
-      "description": "سكِلز عربية لـ Claude Code لأي مشروع: هوية البراند، قصة فيديو، فيديو ريلز جاهز، commit واضح، وفحص الأسرار قبل الـ push.",
-      "version": "0.2.0",
+      "name": "yalla-video",
+      "source": "./plugins/video",
+      "description": "صنّاع المحتوى والمونتير: قصة وحوار لأي فكرة، فيديو ريلز جاهز ببراندك، ومونتاج لفيديوهاتك. Stories with dialogue, finished reels, and editing your own footage.",
+      "version": "0.3.0",
       "license": "MIT",
       "keywords": [
-        "arabic",
-        "saudi",
         "video",
         "reels",
-        "brand",
         "story",
+        "script",
+        "dialogue",
+        "editing",
+        "arabic"
+      ]
+    },
+    {
+      "name": "yalla-design",
+      "source": "./plugins/design",
+      "description": "للمصممين: لوقو من الفكرة للملفات النهائية، بوستات وكاروسيل للسوشال، ومراجعة تصميم. Logos, social posts and design reviews in your brand.",
+      "version": "0.3.0",
+      "license": "MIT",
+      "keywords": [
+        "design",
+        "logo",
+        "branding",
+        "social-media",
+        "posts",
+        "carousel",
+        "arabic"
+      ]
+    },
+    {
+      "name": "yalla-dev",
+      "source": "./plugins/dev",
+      "description": "للمبرمجين: فحص ثغرات أمنية، تسريع الأداء، صيد الأخطاء، فحص الأسرار، وcommit واضح. Security audit, speed fixes, bug hunting, secret scan, clean commits.",
+      "version": "0.3.0",
+      "license": "MIT",
+      "keywords": [
+        "security",
+        "vulnerabilities",
+        "performance",
+        "bugs",
         "git",
-        "security"
+        "secrets"
       ]
     }
   ]

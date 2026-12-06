@@ -1,0 +1,18 @@
+{
+  "name": "yalla-dev",
+  "version": "0.3.0",
+  "description": "للمبرمجين: فحص ثغرات أمنية، تسريع الأداء، صيد الأخطاء، فحص الأسرار، وcommit واضح. Security audit, speed fixes, bug hunting, secret scan, clean commits.",
+  "author": {
+    "name": "Yallabit"
+  },
+  "repository": "https://github.com/mohamedabuassi99/yallabit",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "vulnerabilities",
+    "performance",
+    "bugs",
+    "git",
+    "secrets"
+  ]
+}
