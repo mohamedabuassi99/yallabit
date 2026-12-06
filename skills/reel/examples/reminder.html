@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.05)}}
+@keyframes punchPay{0%,30%{transform:none}55%,100%{transform:scale(1.22) translateY(-120px)}}
+#s0 .buzz{position:absolute;inset:0;animation:shake .35s linear .2s 3}
+#s0 .group{position:absolute;left:60px;right:60px;top:1160px;opacity:0;animation:fadeIn .3s 1.7s both}
+#s0 .group .ln{position:relative;left:0;right:0;opacity:1;animation:none;filter:grayscale(1) blur(.5px);background:rgba(240,242,246,.55)}
+#s0 .group .x{position:absolute;inset:-10px;display:grid;place-items:center;font-size:170px;color:#ff4d4f;font-weight:900;opacity:0;animation:stick .45s cubic-bezier(.2,1.6,.4,1) 2.1s forwards}
+.stamp{position:absolute;z-index:5;padding:8px 26px;border-radius:24px;background:#e6f6ec;border:3px solid #22a35a;color:#137a3a;font-size:30px;font-weight:900;opacity:0;transform:scale(.4)}
+</style>
+</head>
+<body class="kin">
+
+<!-- 0–3.6 hook: the reminder lands on the lock screen -->
+<div class="scene lock" id="s0" data-a="0" data-b="3.6"><div class="buzz">
+  <div class="date">الأحد، 1</div>
+  <div class="time">9:00</div>
+  <div class="ln" data-t=".25" style="top:640px"><div class="ic"><img src="assets/logo-lockup.png"></div><div><b>تطبيقك</b><span>تذكير: قسط أغسطس مستحق · <span class="money" data-cur="SAR">350</span></span></div><i>الآن</i></div>
+  <div class="cap" data-t=".6" data-step=".12" style="top:880px">أول الشهر… / وصلك *التذكير</div>
+  <div class="group"><div class="ln"><div class="ic" style="background:#25a35a;display:grid;place-items:center;font-size:44px;color:#fff"><i data-i="users"></i></div><div><b>ملاك العمارة</b><span>مين باقي ما دفع؟؟</span></div></div><div class="x"><i data-i="x"></i></div></div>
+</div>
+  <div class="guy owner l" data-mood="shock" data-t="1.2" style="left:30px;top:1500px">نسيت؟!</div>
+  <div class="st k" data-t="2.5" style="--r:5deg;top:1700px;right:60px">بدون فضايح بالقروب</div>
+</div>
+
+<!-- 3.6–6.4 notifications -->
+<div class="scene app" id="s1" data-a="3.6" data-b="6.4">
+  <div class="cap" data-t="3.7" data-step=".12">التذكير يوصلك *أنت / مو القروب</div>
+  <div class="phone whip" data-t="3.6"><div class="screen"><div class="island"></div><div class="shot"><img src="assets/app/r1-owner-notifs.png">
+    <div class="hl" data-on="4.3" data-off="6.4" style="top:312px;height:116px"></div>
+    <div class="tap" data-t="5.7" style="left:360px;top:370px"></div>
+  </div></div></div>
+</div>
+
+<!-- 6.4–10 home: see exactly what you owe, press pay -->
+<div class="scene app" id="s2" data-a="6.4" data-b="10">
+  <div class="cap" data-t="6.5" data-step=".12">تشوف المطلوب منك / *بالضبط</div>
+  <div class="phone whip" data-t="6.4"><div class="screen"><div class="island"></div><div class="cam" style="animation:punchPay 3.6s cubic-bezier(.6,0,.2,1) 6.4s both;transform-origin:50% 70%"><div class="shot"><img src="assets/app/r2-owner-home.png">
+    <div class="hl" data-on="6.9" data-off="8.2" style="top:280px;height:360px;left:150px;right:150px;border-radius:50%"></div>
+    <div class="hl" data-on="8.6" data-off="10" style="top:950px;height:100px;border-radius:50px"></div>
+    <div class="tap" data-t="9.4" style="left:352px;top:1000px"></div>
+  </div></div></div></div>
+  <div class="st y" data-t="7.3" style="--r:6deg;top:1580px;left:100px"><span class="money" data-cur="SAR">350</span>… لا أكثر ولا أقل</div>
+</div>
+
+<!-- 10–15.2 the due row, then the neutral secure-payment sheet — fast -->
+<div class="scene app" id="s3" data-a="10" data-b="15.2">
+  <div class="cap" data-t="10.1" data-step=".1">دفع *حقيقي… / من جوالك</div>
+  <div class="phone whip" data-t="10"><div class="screen"><div class="island"></div><div class="shot"><img src="assets/app/r3-owner-payments-due.png">
+    <div class="hl" data-on="10.2" data-off="10.9" style="top:672px;height:122px"></div></div>
+    <div class="paywrap" data-t="10.8" data-tap="12" data-ok="12.9">
+      <div class="dim"></div>
+      <div class="pay">
+        <div class="grab"></div>
+        <h3><i data-i="lock"></i> الدفع الآمن</h3>
+        <div class="sub">قسط أغسطس 2026 · الوحدة 3</div>
+        <div class="amt"><span class="money" data-cur="SAR">350.00</span></div>
+        <div class="card"><div class="chip"></div>•••• •••• •••• 4242<s><i data-i="check"></i></s></div>
+        <div class="btn">ادفع <span class="money" data-cur="SAR">350.00</span><div class="b2"><div class="spin"></div>جاري الدفع…</div></div>
+        <div class="secure">الدفع مشفّر ومباشر لصندوق العقار</div>
+        <div class="done"><div class="ok"><i data-i="check" data-sw="2.6"></i></div><b>تم السداد بنجاح</b><span><span class="money" data-cur="SAR">350.00</span> · قسط أغسطس</span></div>
+      </div>
+    </div>
+    <div class="tap" data-t="11.8" style="left:352px;top:1430px"></div>
+  </div></div>
+  <div class="confetti" data-t="13" data-y="1150"></div>
+  <div class="guy owner r" data-mood="cool" data-t="13.3" style="right:20px;top:1480px">خلصت!</div>
+</div>
+
+<!-- 15.2–18.4 paid -->
+<div class="scene app" id="s4" data-a="15.2" data-b="18.4">
+  <div class="cap" data-t="15.3" data-step=".12">والمتبقي عليك… / *صفر</div>
+  <div class="phone whip" data-t="15.2"><div class="screen"><div class="island"></div><div class="shot"><img src="assets/app/r4-owner-payments-paid.png">
+    <div class="hl" data-on="15.7" data-off="18.4" style="top:366px;height:238px"></div>
+    <div class="hl" data-on="16.2" data-off="18.4" style="top:676px;height:108px"></div>
+  </div></div></div>
+  <div class="st y" data-t="16.7" style="--r:5deg;top:1600px;left:0;right:0;margin:auto;width:fit-content"><i data-i="receipt"></i>ولا صورة تحويل ولا إيصال</div>
+</div>
+
+<!-- 18.4–22.2 manager: payment arrives verified -->
+<div class="scene app" id="s5" data-a="18.4" data-b="22.2">
+  <div class="cap" data-t="18.5" data-step=".12">وعند مدير العقار… / تتأكد *تلقائياً</div>
+  <div class="phone whip" data-t="18.4"><div class="screen"><div class="island"></div>
+    <div class="notif" data-on="18.8" data-off="20.3"><div class="ic"><img src="assets/logo-lockup.png"></div><div><b>وصلت دفعة <span class="money" data-cur="SAR">350</span></b><span>الوحدة 3 · تم التحقق من الدفع</span></div></div>
+    <div class="shot"><img src="assets/app/r5-manager-notifs.png">
+    <div class="hl" data-on="20.3" data-off="22.2" style="top:306px;height:120px"></div>
+  </div></div></div>
+  <div class="guy manager r" data-mood="happy" data-t="20.6" style="right:20px;top:1480px">وداعاً «حوّلت أمس، شيّك»</div>
+</div>
+
+<!-- 22.2–25.4 the owners list cleans itself -->
+<div class="scene app" id="s6" data-a="22.2" data-b="25.4">
+  <div class="cap" data-t="22.3" data-step=".12">والوحدة 3 طلعت من / قائمة *المتأخرين</div>
+  <div class="phone whip" data-t="22.2"><div class="screen"><div class="island"></div><div class="shot"><img src="assets/app/r6-manager-owners.png">
+    <div class="hl" data-on="22.9" data-off="25.4" style="top:222px;height:72px;left:410px;right:44px;border-radius:40px"></div>
+  </div></div></div>
+  <div class="st g" data-t="23.6" style="--r:6deg;top:1600px;left:0;right:0;margin:auto;width:fit-content"><i data-i="sparkle"></i>القائمة تنظّف نفسها</div>
+</div>
+
+<div class="scene endc" data-t="25.4">
+  <img class="logo" src="assets/logo-lockup.png">
+  <div class="line">تذكير، دفع، تأكيد… تلقائي</div>
+  <div class="cta">سجّل مجاناً</div>
+  <div class="url">example.com</div>
+  <div class="stores">أو حمّل تطبيق تطبيقك</div>
+</div>
+
+<script src="icons.js"></script>
+<script src="common.js"></script>
+</body>
+</html>

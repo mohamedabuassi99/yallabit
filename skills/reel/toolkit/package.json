@@ -1,0 +1,6 @@
+{
+  "name": "yallabit-reel",
+  "private": true,
+  "type": "module",
+  "dependencies": { "puppeteer-core": "^26.0.0" }
+}

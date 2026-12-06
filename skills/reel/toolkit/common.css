@@ -1,0 +1,126 @@
+@font-face{font-family:T;font-weight:400;src:url(assets/tajawal-400-arabic.woff2)}
+@font-face{font-family:T;font-weight:700;src:url(assets/tajawal-700-arabic.woff2)}
+@font-face{font-family:T;font-weight:900;src:url(assets/tajawal-900-arabic.woff2)}
+@font-face{font-family:T;font-weight:400;src:url(assets/tajawal-400-latin.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:T;font-weight:700;src:url(assets/tajawal-700-latin.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:T;font-weight:900;src:url(assets/tajawal-900-latin.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:P;font-weight:400;src:url(assets/IBMPlexSansArabic-Regular.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(assets/IBMPlexSansArabic-SemiBold.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(assets/IBMPlexSansArabic-Bold.ttf)}
+/* brand per project: brand.css (from .claude/brand/BRAND.md) overrides these */
+:root{--brand:#0B1220;--brand-hi:#1B2A44;--brand-lo:#05080F;--accent:#22C55E}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1626;font-family:T,sans-serif}
+.scene{position:absolute;inset:0;opacity:0;overflow:hidden}
+@keyframes show{0%,100%{opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+@keyframes popIn{0%{opacity:0;transform:translateY(40px) scale(.92)}100%{opacity:1;transform:none}}
+@keyframes slideDown{0%{opacity:0;transform:translateY(-160px)}100%{opacity:1;transform:none}}
+@keyframes slideUp{0%{transform:translateY(100%)}100%{transform:none}}
+@keyframes wordIn{0%{opacity:0;transform:translateY(30px);filter:blur(8px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes shake{0%,100%{transform:none}10%{transform:translate(-14px,6px) rotate(-.6deg)}20%{transform:translate(12px,-8px) rotate(.5deg)}30%{transform:translate(-10px,-4px)}40%{transform:translate(9px,7px) rotate(-.4deg)}50%{transform:translate(-6px,3px)}60%{transform:translate(5px,-4px)}70%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
+@keyframes phoneIn{from{transform:translateY(900px) rotate(4deg)}to{transform:none}}
+@keyframes stamp{to{opacity:1;transform:scale(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ripple{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(1.6)}}
+
+.cap{position:absolute;top:190px;left:70px;right:70px;text-align:center;color:#fff;font-weight:900;font-size:72px;line-height:1.35;text-shadow:0 6px 30px rgba(0,0,0,.5);z-index:20}
+.cap span{display:inline-block;opacity:0;animation:wordIn .35s cubic-bezier(.2,.8,.2,1) forwards}
+.cap em{font-style:normal;color:var(--accent)}
+
+.st{position:absolute;z-index:30;font-family:T;font-weight:900;font-size:52px;padding:16px 34px;border-radius:30px;background:#fff;color:#0b1626;border:6px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.35);white-space:nowrap;opacity:0;transform:scale(0) rotate(var(--r,-6deg));animation:stick .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes stick{0%{opacity:0;transform:scale(0) rotate(0)}60%{opacity:1;transform:scale(1.15) rotate(var(--r,-6deg))}100%{opacity:1;transform:scale(1) rotate(var(--r,-6deg))}}
+.st.y{background:#FFD84D}.st.r{background:#ff4d4f;color:#fff}.st.n{background:var(--brand);color:#fff}.st.g{background:var(--accent)}.st.k{background:#111;color:#fff}.st.ok{background:#22a35a;color:#fff}
+.st.big{font-size:150px;padding:0;background:none;border:0;box-shadow:none;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35))}
+.st.c{left:0;right:0;margin:auto;width:fit-content}
+/* premium stickers: icon badge + text. <div class="st glass" data-t="3"><i data-i="check"></i>تم الدفع</div> */
+.st:has(i[data-i]){display:inline-flex;align-items:center;gap:20px;padding-inline:14px 36px}
+.st i[data-i]{width:72px;height:72px;padding:16px;border-radius:50%;background:var(--accent);color:var(--brand-lo)}
+.st.glass{background:rgba(10,14,24,.58);color:#fff;border:2px solid rgba(255,255,255,.16);font-weight:800;font-size:46px;backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)}
+.st.paper{background:#fff;color:#0b1626;border:0;font-weight:800;font-size:46px;box-shadow:0 30px 70px rgba(0,0,0,.30),0 2px 0 rgba(0,0,0,.04)}
+.st.paper i[data-i]{background:var(--brand);color:#fff}
+.st.brand{background:linear-gradient(135deg,var(--brand-hi),var(--brand-lo));color:#fff;border:2px solid rgba(255,255,255,.14);font-weight:800;font-size:46px}
+.st.ok i[data-i]{background:#fff;color:#16884a}.st.r i[data-i]{background:#fff;color:#d9363e}.st.y i[data-i]{background:#0b1626;color:#FFD84D}
+.st.big:has(i[data-i]){padding:0}
+.st.big i[data-i]{width:230px;height:230px;padding:54px;background:radial-gradient(circle at 30% 25%,var(--brand-hi),var(--brand-lo));color:var(--accent);box-shadow:0 0 0 14px rgba(255,255,255,.08),0 40px 90px rgba(0,0,0,.5)}
+.st.big.ok i[data-i]{background:radial-gradient(circle at 30% 25%,#2fd17a,#15803d);color:#fff}
+/* stat card: big number + label. <div class="st stat glass" data-t="9"><small>نصيبك</small><span class="money" data-cur="SAR">32</span></div> */
+.st.stat{display:inline-flex;flex-direction:column;align-items:center;gap:4px;padding:22px 44px;border-radius:36px;font-size:96px;line-height:1}
+.st.stat small{font-size:32px;font-weight:700;opacity:.7}
+
+.app{background:radial-gradient(120% 80% at 50% 0%,var(--brand-hi) 0%,var(--brand) 40%,var(--brand-lo) 100%)}
+.phone{position:absolute;top:470px;left:50%;width:740px;margin-left:-370px;border-radius:92px;background:#0b0f16;padding:18px;box-shadow:0 60px 120px rgba(0,0,0,.45),0 0 0 3px #2a3547 inset}
+.screen{position:relative;width:704px;height:1526px;border-radius:76px;overflow:hidden;background:#f1f3f7}
+.shot{position:absolute;top:0;left:0;width:704px;height:1526px}
+.shot img{position:absolute;top:0;left:0;width:704px}
+.island{position:absolute;top:22px;left:50%;margin-left:-100px;width:200px;height:58px;background:#000;border-radius:30px;z-index:9}
+.cam{position:absolute;inset:0;transform-origin:50% 45%}
+
+/* highlight ring over a screen region, tap ripple */
+.hl{position:absolute;z-index:4;left:18px;right:18px;border:6px solid var(--accent);border-radius:30px;box-shadow:0 0 0 9999px rgba(11,22,38,.0);opacity:0}
+.tap{position:absolute;z-index:6;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:color-mix(in srgb,var(--accent) 55%,transparent);border:5px solid #fff;opacity:0;animation:ripple .6s ease-out forwards}
+
+/* in-app push banner */
+.notif{position:absolute;top:96px;left:24px;right:24px;z-index:8;background:rgba(255,255,255,.97);border-radius:40px;padding:26px 30px;display:flex;gap:22px;align-items:center;box-shadow:0 24px 60px rgba(0,0,0,.25);opacity:0}
+.notif .ic{position:relative;overflow:hidden;width:84px;height:84px;border-radius:22px;background:var(--brand);flex:none}
+.notif .ic img{position:absolute;right:12px;top:12px;height:60px;width:auto;max-width:none}
+.notif b{display:block;font-size:32px;color:#0b1626}
+.notif span{font-size:28px;color:#4a5563}
+
+/* lock screen */
+.lock{background:radial-gradient(90% 60% at 50% 20%,#24324a,#05080f)}
+.lock .time{position:absolute;top:250px;left:0;right:0;text-align:center;color:#fff;font-family:P;font-weight:600;font-size:200px;direction:ltr}
+.lock .date{position:absolute;top:200px;left:0;right:0;text-align:center;color:#cfd6e2;font-family:P;font-size:46px}
+.ln{position:absolute;left:60px;right:60px;background:rgba(240,242,246,.93);border-radius:40px;padding:26px 32px;display:flex;gap:22px;align-items:center;opacity:0;animation:slideDown .4s cubic-bezier(.2,.9,.3,1.2) forwards}
+.ln .ic{position:relative;overflow:hidden;width:84px;height:84px;border-radius:22px;background:var(--brand);flex:none}
+.ln .ic img{position:absolute;right:12px;top:12px;height:60px;width:auto;max-width:none}
+.ln b{display:block;font-size:34px;color:#111;font-family:P;font-weight:700}
+.ln span{font-size:31px;color:#333;font-family:P}
+.ln i{position:absolute;left:30px;top:24px;font-style:normal;font-size:26px;color:#666;font-family:P}
+
+/* neutral secure-payment sheet (the real checkout is a third-party web page) */
+.dim{position:absolute;inset:0;z-index:6;background:rgba(5,10,20,.5);opacity:0}
+.pay{position:absolute;left:0;right:0;bottom:0;z-index:7;height:820px;background:#fff;border-radius:44px 44px 0 0;padding:26px 44px 0;font-family:P;transform:translateY(100%)}
+.pay .grab{width:90px;height:10px;border-radius:5px;background:#d5dae2;margin:0 auto 30px}
+.pay h3{font-size:38px;color:#0b1626;font-weight:700;display:flex;gap:14px;align-items:center}
+.pay .sub{font-size:26px;color:#6b7380;margin-top:8px}
+.pay .amt{margin:40px 0 34px;text-align:center;font-size:96px;font-weight:700;color:var(--brand);direction:rtl}
+.pay .amt small{font-size:40px;color:#3b4350}
+.pay .card{height:110px;border:3px solid #dfe4ea;border-radius:26px;display:flex;align-items:center;gap:24px;padding:0 30px;direction:ltr;font-size:36px;color:#1d2733;letter-spacing:2px}
+.pay .chip{width:64px;height:46px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent))}
+.pay .card s{text-decoration:none;margin-left:auto;font-size:24px;color:#22a35a;letter-spacing:0;font-weight:700}
+.pay .btn{position:relative;margin-top:44px;height:118px;border-radius:59px;background:var(--brand);color:#fff;font-size:40px;font-weight:700;display:grid;place-items:center;overflow:hidden}
+.pay .btn .b2{position:absolute;inset:0;display:flex;gap:22px;align-items:center;justify-content:center;background:var(--brand-lo);opacity:0}
+.pay .spin{width:50px;height:50px;border-radius:50%;border:7px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .7s linear infinite}
+.pay .secure{text-align:center;margin-top:26px;font-size:24px;color:#8a93a0}
+.pay .done{position:absolute;inset:0;background:#fff;border-radius:44px 44px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:0}
+.pay .done .ok{width:190px;height:190px;border-radius:50%;background:#22a35a;color:#fff;font-size:120px;display:grid;place-items:center;transform:scale(0)}
+.pay .done b{font-size:52px;color:#0b1626}
+.pay .done span{font-size:30px;color:#6b7380}
+@keyframes okPop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+
+.conf{position:absolute;z-index:25;width:22px;height:34px;border-radius:5px;opacity:0;animation:fall 1.8s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes fall{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--rot))}}
+
+.endc{background:var(--brand)}
+.endc .logo{position:absolute;top:500px;left:50%;width:720px;height:320px;margin-left:-360px;object-fit:contain;opacity:0}
+.endc .line{position:absolute;top:880px;left:90px;right:90px;text-align:center;color:#fff;font-size:72px;font-weight:900;opacity:0}
+.endc .cta{position:absolute;top:1080px;left:0;right:0;margin:auto;width:fit-content;background:var(--accent);color:#0b1626;font-size:58px;font-weight:900;padding:30px 70px;border-radius:60px;white-space:nowrap;opacity:0}
+.endc .url{position:absolute;top:1270px;left:0;right:0;text-align:center;color:#cfe0f5;font-size:52px;font-weight:700;direction:ltr;opacity:0}
+.endc .stores{position:absolute;top:1370px;left:0;right:0;text-align:center;color:#9fb9d9;font-size:38px;opacity:0}
+
+/* cartoon characters: Saudi owner (red shemagh), manager (white ghutra), technician (hard hat) */
+.guy{position:absolute;z-index:32;width:300px;height:345px;opacity:0;transform-origin:50% 100%;animation:guyIn .55s cubic-bezier(.2,1.5,.4,1) forwards}
+.guy svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 18px 26px rgba(0,0,0,.4));transform-origin:50% 100%;animation:bob 1.4s ease-in-out infinite}
+.guy .bub{position:absolute;bottom:318px;white-space:nowrap;background:#fff;color:#0b1626;font-weight:900;font-size:48px;padding:16px 30px;border-radius:34px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.guy .bub::after{content:"";position:absolute;bottom:-18px;width:36px;height:36px;background:#fff;transform:rotate(45deg);border-radius:6px}
+.guy.l .bub{left:40px}.guy.l .bub::after{left:70px}
+.guy.r .bub{right:40px}.guy.r .bub::after{right:70px}
+@keyframes guyIn{0%{opacity:0;transform:translateY(260px) scale(.6)}100%{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-6px)}}
+
+/* kinetic caption variant */
+.kin .cap span{animation-name:punch;animation-duration:.32s}
+@keyframes punch{0%{opacity:0;transform:scale(1.9)}60%{opacity:1;transform:scale(.94)}100%{opacity:1;transform:none}}
+@keyframes whip{0%{transform:translateX(-1200px) skewX(14deg);filter:blur(16px)}100%{transform:none;filter:none}}

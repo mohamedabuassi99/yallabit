@@ -1,0 +1,7 @@
+click.ogg   = Kenney Interface Sounds select_002   CC0  https://kenney.nl/assets/interface-sounds
+pop.ogg     = Kenney Interface Sounds drop_002     CC0
+ding.ogg    = Kenney Interface Sounds glass_001    CC0
+success.ogg = Kenney Interface Sounds confirmation_004 CC0
+tick.ogg    = Kenney Interface Sounds tick_004     CC0
+(boing, whoosh, sparkle, buzz, scratch, drip stay synthesized — no soft match in the packs.)
+Full packs (CC0) in ../sfx-library/ — swap any cue by copying a file here as <cue>.ogg.

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- IDEA MODE: no app screens. Kinetic type + icon heroes + stat/money cards + the user's own photos.
+     Copy the structure, not the look. Every line of copy here is a placeholder — take real words from story.md / the user. -->
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="brand.css">
+<style>
+.idea{background:radial-gradient(110% 70% at 50% 18%,var(--brand-hi) 0%,var(--brand) 45%,var(--brand-lo) 100%)}
+.idea::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.08) 1.5px,transparent 2px) 0 0/54px 54px;mask:linear-gradient(#000,transparent 70%)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@keyframes ringOut{0%{opacity:.5;transform:scale(.8)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes rowIn{from{opacity:0;transform:translateX(-80px)}to{opacity:1;transform:none}}
+@keyframes zoomSlow{from{transform:scale(1.12)}to{transform:scale(1)}}
+
+/* icon hero: one big icon carries the idea of the beat */
+.hero{position:absolute;left:50%;top:720px;width:420px;height:420px;margin-left:-210px;border-radius:50%;display:grid;place-items:center;font-size:250px;color:var(--accent);
+  background:radial-gradient(circle at 30% 25%,var(--brand-hi),var(--brand-lo));box-shadow:0 0 0 18px rgba(255,255,255,.06),0 60px 120px rgba(0,0,0,.5);opacity:0}
+.hero.on{animation:popIn .55s cubic-bezier(.2,.9,.3,1.2) var(--t) both,float 3s ease-in-out calc(var(--t) + .6s) infinite}
+.hero::after{content:"";position:absolute;inset:-30px;border-radius:50%;border:3px solid var(--accent);opacity:0;animation:ringOut 1.6s ease-out calc(var(--t) + .3s) 2}
+
+/* steps list */
+.steps{position:absolute;top:640px;bottom:420px;left:80px;right:80px;display:flex;flex-direction:column;justify-content:center;gap:48px}
+.row{display:flex;align-items:center;gap:30px;padding:44px 40px;border-radius:44px;background:rgba(10,14,24,.45);border:2px solid rgba(255,255,255,.12);backdrop-filter:blur(18px);color:#fff;font-weight:800;font-size:62px;opacity:0;animation:rowIn .5s cubic-bezier(.2,.9,.3,1.1) var(--t) both}
+.row i[data-i]{width:110px;height:110px;padding:26px;border-radius:30px;background:var(--accent);color:var(--brand-lo)}
+.row .n{margin-inline-start:auto;font-size:40px;opacity:.45;font-weight:900}
+
+/* user photo / clip in a soft frame (idea mode still uses real material when the user sends it) */
+.photo{position:absolute;top:560px;left:110px;right:110px;height:980px;border-radius:60px;overflow:hidden;box-shadow:0 60px 120px rgba(0,0,0,.5);opacity:0;animation:popIn .5s var(--t) both}
+.photo img,.photo video{width:100%;height:100%;object-fit:cover;animation:zoomSlow 4s ease-out var(--t) both}
+.photo .ph{width:100%;height:100%;display:grid;place-items:center;font-size:260px;color:rgba(255,255,255,.25);background:linear-gradient(160deg,var(--brand-hi),var(--brand-lo))}
+.photo .tag{position:absolute;bottom:40px;right:40px}
+</style>
+</head>
+<body class="kin" data-sfx="whoosh@3,whoosh@7,whoosh@10.4">
+
+<!-- 0–3 hook: the pain, one icon -->
+<div class="scene idea" data-a="0" data-b="3">
+  <div class="cap" data-t=".15" data-step=".14" style="top:300px">تضيّع *ساعة / كل يوم؟</div>
+  <div class="hero on" style="--t:.5s"><i data-i="hourglass"></i></div>
+  <div class="st glass c" data-t="1.6" style="--r:-3deg;top:1420px"><i data-i="alert"></i>وأنت ما تدري وين راحت</div>
+</div>
+
+<!-- 3–7 the move: three steps, one row per second -->
+<div class="scene idea" data-a="3" data-b="7">
+  <div class="cap" data-t="3.1" data-step=".12" style="top:280px">ثلاث خطوات / *بس</div>
+  <div class="steps">
+    <div class="row" style="--t:3.6s"><i data-i="calendar"></i>خطّط الليلة قبل<span class="n">١</span></div>
+    <div class="row" style="--t:4.6s"><i data-i="bell"></i>تذكير وحد بس<span class="n">٢</span></div>
+    <div class="row" style="--t:5.6s"><i data-i="check-circle"></i>سكّرها وحدة وحدة<span class="n">٣</span></div>
+  </div>
+</div>
+
+<!-- 7–10.4 the payoff as a number (only numbers the user/project allows) -->
+<div class="scene idea" data-a="7" data-b="10.4">
+  <div class="cap" data-t="7.1" data-step=".12" style="top:300px">والاشتراك؟</div>
+  <div class="st stat glass c" data-t="7.6" style="--r:0deg;top:760px;font-size:200px;padding:40px 90px"><small>بالشهر</small><span class="money" data-cur="SAR">19</span></div>
+  <div class="st paper c" data-t="8.6" style="--r:3deg;top:1300px"><i data-i="gift"></i>أول أسبوع علينا</div>
+</div>
+
+<!-- 10.4–13 real material: the user's photo or clip. Placeholder shown when none was sent. -->
+<div class="scene idea" data-a="10.4" data-b="13">
+  <div class="cap" data-t="10.5" data-step=".12" style="top:300px">جرّبها *اليوم</div>
+  <div class="photo" style="--t:10.5s">
+    <!-- <img src="assets/user/photo-1.jpg">  or  <video src="assets/user/clip.mp4" muted></video> -->
+    <div class="ph"><i data-i="image"></i></div>
+    <div class="st glass tag" data-t="11.3" style="--r:-2deg"><i data-i="star"></i>من صورك أنت</div>
+  </div>
+</div>
+
+<div class="scene endc" data-t="13">
+  <img class="logo" src="assets/brand/logo-dark-bg.png">
+  <div class="line">سطر واحد من المشروع</div>
+  <div class="cta">CTA واحد</div>
+</div>
+
+<script src="icons.js"></script>
+<script src="common.js"></script>
+</body>
+</html>

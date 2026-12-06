@@ -1,0 +1,28 @@
+{
+  "name": "yallabit",
+  "owner": {
+    "name": "Yallabit"
+  },
+  "metadata": {
+    "description": "سكِلز عربية لـ Claude Code من يلا بِت."
+  },
+  "plugins": [
+    {
+      "name": "yalla-reel",
+      "source": "./",
+      "description": "سكِلز عربية لـ Claude Code لأي مشروع: هوية البراند، قصة فيديو، فيديو ريلز جاهز، commit واضح، وفحص الأسرار قبل الـ push.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": [
+        "arabic",
+        "saudi",
+        "video",
+        "reels",
+        "brand",
+        "story",
+        "git",
+        "security"
+      ]
+    }
+  ]
+}
