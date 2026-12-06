@@ -1,6 +1,7 @@
 // node synth.mjs <scene.html> <dur> <video.mp4> <out.mp4> [pop|khaleeji]
 // Pure-JS synth: SFX cued from the scene's data-attributes, peak-normalised, muxed.
 // SFX only by default. MUSIC=1 adds a backing track in the named style (users disliked it so far).
+// Voice-over: if vo/voice.json exists (node voice.mjs scene.html) it is mixed in, SFX duck under it. VOICE=off skips it.
 // Extra one-off SFX: <body data-sfx="buzz@0.2,scratch@2.1,drip@0.85">  (names: keys of S below)
 import fs from 'fs';
 import { execFileSync, spawnSync } from 'child_process';
@@ -63,6 +64,8 @@ const S = {
   scratch: () => sfx(cur, lp(t => nz() * Math.exp(-t * 10) * atk(t, .01), .2), .25, .2),
   drip: () => sfx(cur, t => Math.sin(2 * Math.PI * (1400 * t - 900 * t * t * 4)) * Math.exp(-t * 30), .15, .5),
   tick: () => sfx(cur, t => Math.sin(2 * Math.PI * 2200 * t) * Math.exp(-t * 160), .03, .1),
+  hit: () => { sfx(cur, kick(1.3), .55, .6); sfx(cur, lp(t => nz() * Math.exp(-t * 16) * atk(t, .002), .22), .35, .4); },   // slam word
+  riser: () => { const f = lp(() => nz(), .06); sfx(cur, t => f(t) * (t / .8) ** 2.2 * (t < .78 ? 1 : (.8 - t) / .02), .8, .45); }, // put it 0.8 s before a slam: data-sfx="riser@2.0"
 };
 // Real recorded SFX win over the synth: drop assets/sfx/<name>.wav (any format ffmpeg reads:
 // .wav/.mp3/.ogg/.flac) into the project folder and that cue uses it. See references/sources.md.
@@ -73,7 +76,7 @@ for (const n of Object.keys(S)) {
   const raw = execFileSync('ffmpeg', ['-v', 'error', '-i', f, '-ac', '1', '-ar', String(SR), '-f', 'f32le', '-']);
   SAMPLES[n] = new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4);
 }
-const GAIN = { click: .45, pop: .4, boing: .3, ding: .4, success: .45, sparkle: .3, whoosh: .4, buzz: .35, scratch: .25, drip: .45, tick: .12 };
+const GAIN = { click: .45, pop: .4, boing: .3, ding: .4, success: .45, sparkle: .3, whoosh: .4, buzz: .35, scratch: .25, drip: .45, tick: .12, hit: .6, riser: .35 };
 let cur = 0; const at = (t, name) => {
   cur = t; const smp = SAMPLES[name];
   if (!smp) return S[name]();
@@ -89,7 +92,9 @@ const tagsT = [...src.matchAll(/<div class="([^"]*)"[^>]*?data-t="([\d.]+)"/g)].
 const scenes = num(/class="scene[^>]*data-a="([\d.]+)"/g).filter(t => t > 0);
 const endT = +(src.match(/class="scene endc" data-t="([\d.]+)"/) || [])[1];
 for (const { c, t } of tagsT) {
+  if (/\bvo\b/.test(c)) continue;
   if (/\btap\b/.test(c)) at(t + .05, 'click');
+  else if (/\bsw\b/.test(c)) at(t, 'hit');
   else if (/\bst\b/.test(c)) at(t, 'pop');
   else if (/\bguy\b/.test(c)) at(t, 'boing');
   else if (/\bconfetti\b/.test(c)) at(t, 'sparkle');
@@ -104,6 +109,26 @@ if (endT) at(endT - .16, 'whoosh');
 
 // one-off SFX from <body data-sfx>
 ((src.match(/<body[^>]*data-sfx="([^"]+)"/) || [])[1] || '').split(',').filter(Boolean).forEach(x => { const [n, t] = x.trim().split('@'); if (S[n]) at(+t, n); });
+
+// ---------- voice-over (made by voice.mjs → vo/voice.json) ----------
+// The voice sits in the centre and is the loudest thing; SFX duck to ~40% while someone is talking.
+const V = new Float32Array(N), talk = new Float32Array(N);
+const voDir = ['vo', html.replace(/[^/]*$/, '') + 'vo'].find(d => fs.existsSync(d + '/voice.json'));
+if (voDir && process.env.VOICE !== 'off') {
+  const lines = JSON.parse(fs.readFileSync(voDir + '/voice.json', 'utf8'));
+  for (const { t, file } of lines) {
+    const raw = execFileSync('ffmpeg', ['-v', 'error', '-i', voDir + '/' + file, '-ac', '1', '-ar', String(SR), '-f', 'f32le', '-']);
+    const c = new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4);
+    let pk = 0; for (const v of c) pk = Math.max(pk, Math.abs(v));
+    const s0 = Math.floor(t * SR);
+    for (let i = 0; i < c.length; i++) { const j = s0 + i; if (j >= 0 && j < N) { V[j] += c[i] / (pk || 1); talk[j] = 1; } }
+  }
+  // smooth the talk gate: 60 ms attack, 300 ms release
+  let e = 0; const a = 1 / (.06 * SR), r = 1 / (.3 * SR);
+  for (let i = 0; i < N; i++) { e += talk[i] > e ? a : -r; e = Math.max(0, Math.min(1, e)); talk[i] = e; }
+  console.log('voice:', lines.length, 'lines from', voDir);
+}
+const VG = +(process.env.VO_GAIN || 1.1);
 
 // ---------- music (only with MUSIC=1) ----------
 const okT = num(/data-ok="([\d.]+)"/g)[0];
@@ -181,7 +206,8 @@ for (let i = 0; i < N; i++) {
   for (const a of aps) { const o = a.b[a.k]; const out = -.5 * y + o; a.b[a.k] = y + .5 * out; a.k = (a.k + 1) % a.b.length; y = out; }
   const m = mus[i] * .55 * duck(t) * Math.min(1, t / .05);
   const f = fadeOut(t);
-  L[i] = (L[i] + m + y * .3) * f; R[i] = (R[i] + m + y * .28) * f;
+  const dk = 1 - .6 * talk[i], v = V[i] * VG;
+  L[i] = ((L[i] + m + y * .3) * dk + v) * f; R[i] = ((R[i] + m + y * .28) * dk + v) * f;
 }
 
 // ---------- write wav ----------

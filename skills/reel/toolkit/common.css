@@ -124,3 +124,40 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1626;font-fam
 .kin .cap span{animation-name:punch;animation-duration:.32s}
 @keyframes punch{0%{opacity:0;transform:scale(1.9)}60%{opacity:1;transform:scale(.94)}100%{opacity:1;transform:none}}
 @keyframes whip{0%{transform:translateX(-1200px) skewX(14deg);filter:blur(16px)}100%{transform:none;filter:none}}
+
+/* ---------- stage: shrinks the phone so it fits with room for a caption above and stickers below ----------
+   <div class="stage"><div class="phone whip" data-t="…">…</div></div>
+   On the page: phone 395–1707 (y), captions ~110 (160 with a .track), stickers/characters from 1745.
+   1 px on the screen (704×1526) = 0.84 px on the page. */
+.stage{position:absolute;inset:0;transform:scale(.84);transform-origin:540px 0}
+.app:has(.stage) .cap{top:110px}
+.scene:has(.track) .cap{top:160px}
+
+/* ---------- energy kit: slam cards, flash cuts, jolt, progress tracker ---------- */
+.flash{position:absolute;inset:0;background:#fff;z-index:90;opacity:0;pointer-events:none}
+@keyframes flashA{0%{opacity:.85}100%{opacity:0}}
+.slam{background:radial-gradient(110% 70% at 50% 40%,var(--brand-hi) 0%,var(--brand) 45%,var(--brand-lo) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
+.slam.alt{background:radial-gradient(110% 70% at 50% 40%,color-mix(in srgb,var(--accent) 60%,#fff) 0%,var(--accent) 45%,color-mix(in srgb,var(--accent) 70%,#000) 100%)}
+.sw{color:#fff;font-weight:900;font-size:170px;line-height:1.15;text-align:center;opacity:0;text-shadow:0 14px 50px rgba(0,0,0,.35)}
+.sw em{font-style:normal;color:var(--accent)}
+.slam.alt .sw{color:var(--brand-lo);text-shadow:none}
+.slam.alt .sw em{color:#fff}
+.sw.sm{font-size:110px}
+.sw i[data-i]{display:block;margin:0 auto 10px;width:250px;height:250px;padding:58px;border-radius:70px;background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.22);color:var(--accent)}
+@keyframes slamIn{0%{opacity:0;transform:scale(2.4);filter:blur(14px)}60%{opacity:1;transform:scale(.96);filter:none}100%{opacity:1;transform:none}}
+@keyframes jolt{0%,100%{transform:none}20%{transform:translate(-18px,10px)}40%{transform:translate(16px,-12px)}60%{transform:translate(-10px,6px)}80%{transform:translate(6px,-4px)}}
+.track{position:absolute;z-index:60;top:44px;left:60px;right:60px;display:flex;gap:12px;opacity:0}
+.track .s{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 0;border-radius:28px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.55);border:2px solid rgba(255,255,255,.16);font-weight:800;font-size:34px;white-space:nowrap}
+.track .s i[data-i]{width:34px;height:34px}
+.track.four .s{font-size:29px}
+@keyframes lit{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1);background:var(--accent);color:var(--brand-lo);border-color:var(--accent)}}
+
+/* measuring grid (render.mjs … --grid / measure): screen coordinates, every 50 px */
+.mgrid{position:absolute;inset:0;z-index:99;pointer-events:none}
+
+/* ---------- posts: <body class="post"> = 1080×1350 (4:5) ---------- */
+html:has(body.post),body.post{height:1350px}
+.post .scene{opacity:1}
+
+/* voice-over lines: read by voice.mjs, never drawn */
+.vo{display:none}

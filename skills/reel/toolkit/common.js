@@ -108,3 +108,44 @@ $$('.guy').forEach(g => {
   const txt = g.textContent.trim();
   g.innerHTML = guySvg(who, g.dataset.mood || 'happy') + (txt ? `<div class="bub">${txt}</div>` : '');
 });
+
+// ---------- energy kit ----------
+$$('.flash[data-t]').forEach(e => anim(e, `flashA .35s ease-out ${e.dataset.t}s forwards`));
+$$('.sw[data-t]').forEach(e => anim(e, `slamIn .42s cubic-bezier(.2,.9,.3,1.1) ${e.dataset.t}s both`));
+$$('.jolt[data-t]').forEach(e => anim(e, `jolt .4s ${e.dataset.t}s both`));
+$$('.track[data-on]').forEach(e => anim(e, `fadeIn .3s ${e.dataset.on}s both`, ...(e.dataset.off ? [`fadeOut .3s ${e.dataset.off}s forwards`] : [])));
+$$('.track .s[data-t]').forEach(e => anim(e, `lit .4s ${e.dataset.t}s forwards`));
+// <div class="cam" data-z="t,scale,x,y[,tOut]"> zooms the screen towards a point (screen coords)
+$$('.cam[data-z]').forEach((c, i) => {
+  const [t, s, x, y, t2] = c.dataset.z.split(',').map(Number);
+  c.style.transformOrigin = `${x}px ${y}px`;
+  const st = document.createElement('style');
+  st.textContent = `@keyframes zin${i}{to{transform:scale(${s})}}@keyframes zout${i}{from{transform:scale(${s})}to{transform:none}}`;
+  document.head.appendChild(st);
+  anim(c, `zin${i} .6s cubic-bezier(.3,.8,.3,1) ${t}s forwards`, ...(t2 ? [`zout${i} .5s ease-in-out ${t2}s forwards`] : []));
+});
+
+// ---------- rings and taps from measured boxes ----------
+// <div class="shot" data-boxes="assets/app/pay.json"> + <div class="hl" data-box="pay-button" …> / <div class="tap" data-box="pay-button" …>
+// JSON: {"_width":1080, "pay-button":{"x":..,"y":..,"w":..,"h":..,"r":..}, …} in the screenshot's pixels;
+// _width = the screenshot's width (scaled to the 704 px screen). Export it next to the PNG from golden tests / Playwright.
+$$('[data-boxes]').forEach(host => {
+  let boxes = {};
+  try { const x = new XMLHttpRequest(); x.open('GET', host.dataset.boxes, false); x.send(); boxes = JSON.parse(x.responseText); }
+  catch (e) { console.error('boxes: cannot read ' + host.dataset.boxes); return; }
+  const k = 704 / (boxes._width || 704), pad = 10;
+  host.querySelectorAll('[data-box]').forEach(el => {
+    const b = boxes[el.dataset.box]; if (!b) { console.error('boxes: no "' + el.dataset.box + '"'); return; }
+    if (el.classList.contains('tap')) { el.style.left = (b.x + b.w / 2) * k + 'px'; el.style.top = (b.y + b.h / 2) * k + 'px'; return; }
+    Object.assign(el.style, { left: b.x * k - pad + 'px', right: 'auto', top: b.y * k - pad + 'px', width: b.w * k + 2 * pad + 'px', height: b.h * k + 2 * pad + 'px' });
+    if (b.r != null) el.style.borderRadius = b.r * k + pad + 'px';
+  });
+});
+
+// ---------- measuring grid (?grid in the URL) ----------
+if (/[?&]grid\b/.test(location.search)) {
+  const g = [];
+  for (let v = 0; v <= 1526; v += 50) g.push(`<line x1="0" y1="${v}" x2="704" y2="${v}" stroke="${v % 100 ? '#ff00aa66' : '#ff00aa'}" stroke-width="${v % 100 ? 1 : 2}"/>` + (v % 100 ? '' : `<text x="4" y="${v - 4}" font-size="20" fill="#ff00aa" stroke="#fff" stroke-width="4" paint-order="stroke">${v}</text>`));
+  for (let h = 0; h <= 704; h += 50) g.push(`<line x1="${h}" y1="0" x2="${h}" y2="1526" stroke="${h % 100 ? '#00aaff55' : '#00aaff'}" stroke-width="${h % 100 ? 1 : 2}"/>` + (h % 100 ? '' : `<text x="${h + 3}" y="60" font-size="20" fill="#00aaff" stroke="#fff" stroke-width="4" paint-order="stroke">${h}</text>`));
+  $$('.screen').forEach(s => s.insertAdjacentHTML('beforeend', `<svg class="mgrid" viewBox="0 0 704 1526" width="704" height="1526">${g.join('')}</svg>`));
+}

@@ -17,6 +17,9 @@ Read what's already there first (project files, `.claude/brand/BRAND.md`, `story
 3. وش تبي الناس تسوي بالنهاية؟ (تنزّل، تزور، تتواصل، تتابع)
 4. عندك مواد؟ لوقو، سكرين شوتس أو تسجيل شاشة، صور منتج، فيديو يعجبك أسلوبه
 5. فيه أرقام أو أسعار مسموح نعرضها؟
+6. تبي صوت يحكي؟ (لا / عربي / إنجليزي — رجّال ولا بنت) — الافتراضي بدون صوت، كابشن وأصوات بس
+
+If they want a voice: run `node voice.mjs scene.html --estimate` once the scene exists and tell them the cost per provider in one line (it's cents). See reel → `references/voice.md`.
 
 - If the user already answered something, don't ask it again.
 - «كمّل» / "just do it" → go with sensible defaults and list them as **افتراضات** in the final message.
@@ -37,12 +40,13 @@ Run **story**. Show the user **3 hooks** (one line each, different angles) and y
 Wait for the answer (unless they already said «كمّل»). Then write the full `story.md` and run its checker.
 
 ## 5. Build
-Run **reel**: app mode if there are screens, idea mode if not (say which). Lint → stills contact sheet (look at it, fix every overlap) → render → sound → ffprobe + loudness check. Never send a video you haven't looked at.
+Run **reel**: app mode if there are screens, idea mode if not (say which). Lint (+ `lint --overlap`) → stills contact sheet (look at it, fix every overlap) → voice (if asked) → render → sound → ffprobe + loudness check. Never send a video you haven't looked at.
 
 ## 6. Post kit — send all of it
 Put these next to the MP4 and send them:
 - **`<name>.mp4`** — 1080×1920, ready to upload.
 - **`<name>-cover.jpg`** — the strongest frame (usually the payoff), for the cover/thumbnail: `node render.mjs scene.html <dur> x.mp4 still <t>` then copy it.
+- **`<name>-post.jpg`** (optional, when they post on the feed too) — a 4:5 post from the same story: reel → Posts.
 - **`<name>-post.txt`** — caption in the user's dialect: hook line, one line of value, the CTA, 3–6 relevant hashtags (Arabic + English), nothing invented.
 
 Final message to the user, short:

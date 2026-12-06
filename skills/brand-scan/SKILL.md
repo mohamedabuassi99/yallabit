@@ -49,6 +49,7 @@ Read it and use it. Run the scan again only if the user asks, or the logo or col
    - **Read every file under «ملفات لازم تنقرأ».** If the project already wrote down its colours, tone or claims, **they win over the scanner's ranking.**
    - Colours: primary = the colour of the logo and main buttons. Secondary/accent = the second colour in the logo. Also note which accent works on the dark primary (often a lighter shade).
    - Fonts: Arabic display font, Arabic body font, Latin font. Note where the font files are.
+   - **Other images** (the scanner lists them under «صور غير مؤكدة»): anything that isn't the logo or an app screenshot — photos, hero images, illustrations. They may be stock or someone else's. Keep them in BRAND.md under «صور غير مؤكدة» and ask the user **«هالصورة لكم ولا ستوك؟»** before any video or post uses one. Move the confirmed ones to «صور معتمدة».
 
 4. **Write `.claude/brand/BRAND.md`** in the project, using the template below. Copy the chosen logos into `.claude/brand/` only if the user agrees. Otherwise put their paths.
 
@@ -77,6 +78,13 @@ Read it and use it. Run the scan again only if the user asks, or the logo or col
 ## Voice
 - Dialect, audience, tone (from the project's own notes)
 - Words they use / words they avoid
+
+## Voice-over (optional, filled when the user picks one)
+- Provider + voice: e.g. `azure ar-SA-HamedNeural` · dialect · energy
+
+## Images
+- صور معتمدة: `<path>` (لهم، مؤكد)
+- صور غير مؤكدة: `<path>` — اسأل «هالصورة لكم ولا ستوك؟» قبل الاستخدام
 
 ## Claims — allowed only (copied from the project's files, with the file name)
 - …

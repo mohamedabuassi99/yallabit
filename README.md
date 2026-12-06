@@ -36,7 +36,7 @@
 | `yalla` | كل الخطوات من الفكرة للمنشور |
 | `brand-scan` | تقرأ هوية مشروعك وتحفظها في `.claude/brand/BRAND.md` |
 | `story` | قصة فيديو قصير: ٣ هوكات وسيناريو بالثواني ونص على الشاشة |
-| `reel` | تبني الفيديو: شاشات حقيقية وكابشن سعودي وستيكرات وأصوات خفيفة |
+| `reel` | تبني الفيديو (أو بوست ٤:٥): شاشات حقيقية وكابشن سعودي وستيكرات وأصوات، وصوت يحكي عربي أو إنجليزي لو تبي |
 | `commit` | رسالة commit واضحة بنفس أسلوب الريبو |
 | `secret-guard` | تمسك المفاتيح والتوكنز قبل ما تنرفع |
 
@@ -46,6 +46,8 @@
 - ٩٠ أيقونة بستايل واحد بدل الإيموجي.
 - ما يختلق أرقام أو عملاء أو تقييمات أبد.
 - كل فيديو بأسلوب مختلف عن اللي قبله.
+- صوت يحكي (اختياري): Azure أو ElevenLabs أو Google أو OpenAI أو تسجيلك أنت. تكلفته سنتات للفيديو، والتفاصيل في `skills/reel/references/voice.md`.
+- فحص تلقائي للتداخل بين العناصر، وأداة قياس للشاشات عشان الدوائر والضغطات تجي بمكانها.
 
 ## المتطلبات
 Node 18+ و Google Chrome (أو Chromium أو Edge) و ffmpeg. يشتغل على macOS و Linux و Windows.
@@ -71,6 +73,6 @@ winget install ffmpeg      # Windows
 /yalla-reel:yalla make a reel about our bill-splitting feature
 ```
 
-It asks once for whatever is missing, learns your brand from your files, offers 3 hooks, renders a 1080×1920 MP4 locally (real app screens, or an icon-and-type mode when there are none), and hands back the video, a cover image and a ready caption. Requirements: Node 18+, Chrome/Chromium/Edge, ffmpeg.
+It asks once for whatever is missing, learns your brand from your files, offers 3 hooks, renders a 1080×1920 MP4 locally (real app screens, or an icon-and-type mode when there are none), and hands back the video, a cover image and a ready caption. Optional Arabic or English voice-over (Azure, ElevenLabs, Google, OpenAI or your own recording — cents per video, see `skills/reel/references/voice.md`), 4:5 feed posts, an overlap checker and a screen-measuring grid. Requirements: Node 18+, Chrome/Chromium/Edge, ffmpeg.
 
 License: MIT. Sound effects: see `skills/reel/toolkit/assets/sfx/LICENSES.txt`.

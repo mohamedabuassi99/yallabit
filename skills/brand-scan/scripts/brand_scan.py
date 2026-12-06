@@ -144,6 +144,7 @@ def scan(roots):
     fonts = Counter()
     font_files = set()
     logos = []
+    photos = []                       # other images: maybe the brand's, maybe stock — the user has to say
     docs = []
     arabic_hits = 0
     rtl = False
@@ -177,6 +178,10 @@ def scan(roots):
                     size = img_size(path)
                     logos.append({"path": rel, "abs": path, "size": size,
                                   "variant": variant(rel), "score": logo_score(rel, size)})
+                elif ext != ".svg" and not re.search(r"screenshot|screens?/|golden|assets/app/|/icons?/|mipmap|drawable|appiconset|\.imageset|test|fixture|placeholder|avatar|flag", rel, re.I):
+                    size = img_size(path)
+                    if size and min(size) >= 300:
+                        photos.append({"path": rel, "size": size})
                 continue
 
             if ext not in TEXT_EXT:
@@ -310,6 +315,7 @@ def scan(roots):
         "fonts": font_out[:6],
         "font_files": sorted(font_files)[:12],
         "logos": top_logos,
+        "unconfirmed_images": sorted(photos, key=lambda x: -x["size"][0] * x["size"][1])[:20],
         "language": {"arabic": arabic_hits > 30, "rtl": rtl},
         "docs_to_read": sorted(set(docs))[:25],
     }
@@ -334,6 +340,9 @@ def to_md(b):
     for lg in b["logos"]:
         sz = f"{lg['size'][0]}×{lg['size'][1]}" if lg["size"] else "?"
         L.append(f"- `{lg['path']}` · {sz}" + (f" · {lg['variant']}" if lg["variant"] else ""))
+    if b.get("unconfirmed_images"):
+        L += ["", "## صور غير مؤكدة (لا تستخدمها قبل ما تسأل: «هالصورة لكم ولا ستوك؟»)"]
+        L += [f"- `{im['path']}` · {im['size'][0]}×{im['size'][1]}" for im in b["unconfirmed_images"]]
     lang = b["language"]
     L += ["", "## اللغة", f"- عربي: {'نعم' if lang['arabic'] else 'لا'} · RTL: {'نعم' if lang['rtl'] else 'لا'}"]
     if b["docs_to_read"]:
