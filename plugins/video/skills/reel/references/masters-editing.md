@@ -36,7 +36,7 @@ Read before writing the story. Each rule below is applied in the scene, not just
 - Source: [Apple — app previews](https://developer.apple.com/app-store/app-previews/) · [spec](https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications)
 
 ## Saudi / Gulf audience
-- Saudi dialect captions, not MSA or Egyptian. Family and neighbour situations land (they mirror real relationships).
+- Captions in the audience's dialect (Saudi for KSA, not MSA or Egyptian; see `story/references/dialects/` for other countries). Family and neighbour situations land (they mirror real relationships).
 - Polished-ad look works on Snap Discover but reads as "branded" on TikTok — for TikTok lean native: kinetic captions, characters, humour.
 - Sources: [Arab News — Saudi family traditions online](https://www.arabnews.pk/node/2619864) · [Snap & Kearney study (Zawya)](https://www.zawya.com/en/press-release/research-and-studies/snap-inc-and-kearney-mea-reveal-advertisers-may-be-leaving-growth-on-the-table-as-digital-ad-spend-outpaces-marketing-maturity-omnpy3t5)
 

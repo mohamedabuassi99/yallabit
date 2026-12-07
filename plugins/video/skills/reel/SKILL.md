@@ -48,7 +48,7 @@ Before building, check you have the material. **Whatever you can't find, ask for
 - **Never repeat a style.** Each video gets a different device (see Variety) and says which one.
 
 ## 2. Words (captions + voice)
-- **Saudi white dialect**, like talking to a friend. Not فصحى news, not a literal translation. If you can't say a line out loud naturally, rewrite it.
+- **The audience's dialect** (default Saudi white), like talking to a friend. Other dialects: `${CLAUDE_PLUGIN_ROOT}/skills/story/references/dialects/` (Gulf by country, Levantine, Egyptian, فصحى). One dialect per video, and the voice-over matches it. Not فصحى news, not a literal translation. If you can't say a line out loud naturally, rewrite it.
 - One idea per line. Verb first. No hype words (ثوري، الأفضل، سيغير حياتك).
 - Tech or product words the users say in English stay in English.
 - The first 1–2 s show or say **the pain or the payoff**. Never open with a logo, a greeting, or «في هذا الفيديو».

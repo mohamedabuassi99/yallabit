@@ -25,7 +25,7 @@ Skip anything already answered.
 2. **What to make**: reel · long video · highlights · story slides · all of them. "Not sure" means all of them.
 3. **Platform**: TikTok / Reels / Shorts / YouTube / Snap.
 4. **Reference (always ask)**: "Got a video whose style you like? Send the file or a YouTube/TikTok/Instagram link." Study it with `ref_study.py`. If they have none, pick a style yourself and say which.
-5. **Voice**: captions only · voice-over (they record it, or a TTS voice if connected) · their own talking from the clips. Plus the dialect or language.
+5. **Voice**: captions only · voice-over (they record it, or a TTS voice if connected) · their own talking from the clips. Plus the dialect or language (word lists: `${CLAUDE_PLUGIN_ROOT}/skills/story/references/dialects/`).
 6. **Music**: their file, or none. Never download copyrighted songs. Tell them to add trending audio inside the app when posting.
 7. Anything that must or must not appear (faces, people, places, a sponsor).
 

@@ -26,7 +26,7 @@ Not clear? Pick the closest and say which in one line. Mixed (a skit that sells 
 1. The idea in one line, if not clear (topic, genre, the message).
 2. Who it's for and where it goes (TikTok, Reels, YouTube, Snap, kids, a class, an ad).
 3. Length (default: 30–60 s for reels, 2–5 min for YouTube/kids, ask if a short film).
-4. Language and dialect (default: the user's own; Saudi white dialect if they write Gulf Arabic).
+4. Language and dialect of the **audience** (default: the user's own; Saudi white if they write Gulf Arabic). How to pick: `references/dialects/README.md`.
 5. **References** (always ask, it's the most useful answer):
    «عندك مثال يعجبك؟ ارسل فيديو، أو رابط يوتيوب/تيك توك/انستا، أو اسم حساب. وقول وش عجبك فيه (الإيقاع، الضحك، طريقة الحكي، الشكل)»
 6. Promo only: the product facts you can't find (what it does, the CTA, numbers you're allowed to say).
@@ -66,7 +66,7 @@ Use `references/hooks.md`. Three different hook types. For each: on-screen text 
 All modes:
 - Something changes every 2–3 s in reels (a cut, a line, a reaction). YouTube can breathe more.
 - Payoff or the turn before the halfway mark in reels.
-- Words per `references/saudi-voice.md` (or the dialect the user picked): say it like people talk. Read every line out loud in your head; anything that sounds translated → rewrite.
+- Words per the dialect's file: `references/saudi-voice.md` (Saudi), or `references/dialects/` → `gulf.md` (UAE, Kuwait, Qatar, Bahrain, Oman), `levantine.md`, `egyptian.md`, `fusha.md`. Read only that one. Write the dialect in the story's `**اللهجة:**` line. One dialect per video (one per character in a narrative); say it like people talk. Read every line out loud in your head; anything that sounds translated → rewrite.
 - End: promo = logo + one CTA. Narrative = a punchline, a twist, or a quiet line, then optional end card. Talk = one clear ask.
 
 ## 7. Check, then fix

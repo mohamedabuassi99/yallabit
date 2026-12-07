@@ -4,6 +4,7 @@
 - **المنصة:** <TikTok / Reels / Snap / Shorts / App Store preview>
 - **الهدف:** <install / sign up / use feature / follow>
 - **الجمهور:** <who>
+- **اللهجة:** <سعودي / إماراتي / كويتي / قطري / بحريني / عماني / شامي / مصري / فصحى / English>
 - **الصيغة:** <format from formats.md>
 - **افتراضات:** <anything you guessed, or «ما فيه»>
 

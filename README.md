@@ -44,7 +44,7 @@
 |---|---|---|
 | `yalla` | البداية لأي شي. تفهم وش تبي وتشغّل السكِل الصح، وتسوي الفيديو الإعلاني من الفكرة لين النشر | «يلا سوّ لي ريلز عن متجري» |
 | `video-edit` | **مونتاج لمقاطعك أنت**: تشوف كل المقاطع، تختار أحلى اللحظات، وتطلع ريل ٩:١٦ وفيديو طويل ١٦:٩ بفصول وهايلايتس، مع كابشن وموسيقى وصوت مضبوط | «عندي مقاطع رحلتي لجورجيا في مجلد Trip، سوّ لي ريل وفيديو يوتيوب» |
-| `story` | تكتب **القصة والحوار كاملين**: إعلان أو قصة بشخصيات (دراما، كوميديا، أطفال، فيلم قصير) أو سكربت يوتيوب. بأي لهجة، وتسوي مسلسل كامل لو تبي | «اكتب لي سكتش كوميدي عن واحد ينسى محفظته» |
+| `story` | تكتب **القصة والحوار كاملين**: إعلان أو قصة بشخصيات (دراما، كوميديا، أطفال، فيلم قصير) أو سكربت يوتيوب. باللهجة السعودية أو أي لهجة خليجية (إماراتي، كويتي، قطري، بحريني، عماني) أو شامي أو مصري أو فصحى مبسطة، وتسوي مسلسل كامل لو تبي | «اكتب لي سكتش كوميدي عن واحد ينسى محفظته» |
 | `reel` | تبني الفيديو من الصفر: شاشات تطبيقك أو شخصيات كرتونية، مع كابشن وأصوات وصوت يحكي لو تبي | «سوّ فيديو للقصة اللي كتبتها» |
 | `brand-scan` | تتعرّف على هوية مشروعك (الاسم واللوقو والألوان والخطوط) عشان كل شي يطلع بستايلك | «تعرّف على البراند» |
 
@@ -135,7 +135,7 @@ Upgrading from `yalla-reel`? It is now `yalla-video`. Run `/plugin marketplace u
 |---|---|---|
 | video | `yalla` | Start here. Routes to the right skill; runs the full idea → promo-video pipeline |
 | video | `video-edit` | Edits **your own footage** (trip, event, vlog): scans every clip, picks the best moments, cuts a 9:16 reel, a chaptered 16:9 YouTube video, highlights and story clips, with captions, music ducking and −14 LUFS |
-| video | `story` | Writes the **whole story and dialogue**: promos, skits, drama, comedy, kids episodes, short films, YouTube scripts, series. Any dialect. Never asks you to write lines |
+| video | `story` | Writes the **whole story and dialogue**: promos, skits, drama, comedy, kids episodes, short films, YouTube scripts, series. Saudi, any Gulf country, Levantine, Egyptian or simple MSA, with a word guide per dialect. Never asks you to write lines |
 | video | `reel` | Builds the video from HTML scenes: real app screens or cartoon characters, captions, SFX, optional voice-over |
 | video, design | `brand-scan` | Learns a project's name, logo, colours and fonts so everything matches |
 | design | `post` | Posts, carousels, photo stories, thumbnails and LinkedIn/X images, from your photos or brand, with captions and hashtags |
