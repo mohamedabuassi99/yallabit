@@ -69,7 +69,7 @@ Put these next to the MP4 and send them:
 - **`<name>.mp4`** — 1080×1920, ready to upload.
 - **`<name>-cover.jpg`** — the strongest frame (usually the payoff), for the cover/thumbnail: `node render.mjs scene.html <dur> x.mp4 still <t>` then copy it.
 - **`<name>-post.jpg`** (optional, when they post on the feed too) — a 4:5 post from the same story: reel → Posts.
-- **`<name>-post.txt`** — caption in the user's dialect: hook line, one line of value, the CTA, 3–6 relevant hashtags (Arabic + English), nothing invented.
+- **`<name>-post.txt`** — caption in the audience's dialect (same as the video): hook line, one line of value, the CTA, 3–6 relevant hashtags (Arabic + English), nothing invented.
 
 Final message to the user, short:
 ```

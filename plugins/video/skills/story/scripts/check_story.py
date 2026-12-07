@@ -4,6 +4,7 @@
 Finds the mode itself: promo (beats table), narrative (## الشخصيات + ### scenes
 with dialogue), talk (## النص + ### timed sections).
 Usage: python3 check_story.py story.md [--en]
+The dialect comes from the story's «**اللهجة:**» line (default Saudi).
 Exit 0 = no ❌ (warnings allowed), 1 = has ❌, 2 = can't read/parse.
 Dependency-free.
 """
@@ -32,6 +33,64 @@ STIFF = {
     "in this video": "cut it",
     "don't hesitate": "cut it",
 }
+# stiff-word hints that depend on the dialect (the rest of STIFF is the same everywhere)
+DIALECT_FIX = {
+    "gulf": {"ماذا": "شنو / شو", "لا يوجد": "ما في / ماكو"},
+    "levant": {"ماذا": "شو", "لماذا": "ليش", "لا يوجد": "ما في", "سوف ": "رح", "حيث أن": "لأنه / مشان",
+               "بكل سهولة": "بكبسة / بسهولة"},
+    "egypt": {"ماذا": "إيه", "لماذا": "ليه", "لا يوجد": "مفيش", "سوف ": "هـ (هنوصلك)", "حيث أن": "عشان",
+              "بكل سهولة": "بدوسة / من غير تعب", "هل ترغب": "نكمّل؟", "تم ": "قولها بفعل: «وصل»، «خلص»"},
+}
+# plain MSA words that are fine in فصحى; only the filler phrases are flagged there
+FUSHA_OK = {"ماذا", "لماذا", "لا يوجد", "سوف ", "حيث أن", "تم ", "هل ترغب", "السلام عليكم"}
+# words that only one dialect family uses; two families in one voice = mixed dialect
+MARKERS = {
+    "خليجي/سعودي": {"وش", "الحين", "ماكو", "أكو", "وايد", "أبغى", "ابغى"},
+    "شامي": {"هلّق", "هلق", "هسّا", "هسا", "بدّي", "بدي", "بدّك", "بدك", "هيك", "هيدا"},
+    "مصري": {"دلوقتي", "عايز", "عاوز", "عايزة", "إزاي", "ازاي", "كده", "مفيش", "إيه؟"},
+}
+
+
+def dialect_of(text):
+    m = re.search(r"اللهجة:\**\s*([^\n]*)", text)
+    d = m.group(1) if m else ""
+    if "<" in d or not d.strip():
+        return "saudi"
+    if "فصحى" in d:
+        return "fusha"
+    if re.search(r"مصري|egypt", d, re.I):
+        return "egypt"
+    if re.search(r"شامي|أردني|اردني|فلسطيني|سوري|لبناني|levant", d, re.I):
+        return "levant"
+    if re.search(r"إمارات|امارات|كويت|قطر|بحرين|عمان|عماني|خليجي", d):
+        return "gulf"
+    if re.search(r"english|انجليزي|إنجليزي", d, re.I):
+        return "en"
+    return "saudi"
+
+
+def stiff_hits(low, dialect):
+    out = []
+    if dialect == "en":
+        return out
+    fixes = DIALECT_FIX.get(dialect, {})
+    for st, fix in STIFF.items():
+        if dialect == "fusha" and st in FUSHA_OK:
+            continue
+        if st.lower() in low:
+            out.append(f"فصحى/حرفي: «{st.strip()}» ← {fixes.get(st, fix)}")
+    return out
+
+
+def mixed(text):
+    toks = set(re.sub(r"[^\w؟\u0640-\u065F]+", " ", text).split()) | set(re.findall(r"\S+؟", text))
+    toks |= {w[1:] for w in toks if w.startswith("و") and len(w) > 2}
+    found = {name: sorted(ws & toks) for name, ws in MARKERS.items() if ws & toks}
+    if len(found) < 2:
+        return ""
+    return " · ".join(f"{k}: {'، '.join(v)}" for k, v in found.items())
+
+
 GREETING_HOOK = ["السلام", "مرحبا", "أهلا", "هلا", "في هذا", "hello", "hi ", "welcome", "in this video"]
 WORDS_PER_SEC = 2.5
 
@@ -156,9 +215,10 @@ def main():
     for h in HYPE:
         if h.lower() in sl:
             bad.append(f"كلمة مبالغة: «{h}»")
-    for s, fix in STIFF.items():
-        if s.lower() in sl:
-            warn.append(f"فصحى/حرفي: «{s.strip()}» ← {fix}")
+    warn += stiff_hits(sl, dialect_of(text))
+    mix = mixed(spoken)
+    if mix:
+        warn.append(f"لهجات مخلوطة ({mix}) — اختار لهجة وحدة للفيديو كله")
 
     # emojis on screen look cheap — reel has an icon set
     onscreen = " ".join(b["text"] for b in beats)
@@ -296,10 +356,15 @@ def check_scripted(text, mode):
     for h in HYPE:
         if h.lower() in low:
             bad.append(f"كلمة مبالغة: «{h}»")
-    if not fusha:
-        for st, fix in STIFF.items():
-            if st.lower() in low and st not in ("السلام عليكم",):
-                warn.append(f"فصحى/حرفي: «{st.strip()}» ← {fix}")
+    warn += [w for w in stiff_hits(low, "fusha" if fusha else dialect_of(text)) if "السلام عليكم" not in w]
+    per_speaker = {}
+    for sc in scenes:
+        for who, said in sc["lines"]:
+            per_speaker[who or "الراوي"] = per_speaker.get(who or "الراوي", "") + " " + said
+    for who, said in per_speaker.items():
+        mix = mixed(said)
+        if mix:
+            warn.append(f"«{who}» يخلط لهجات ({mix}) — كل شخصية لهجة وحدة")
     if re.search(r"اكتب الحوار|حوار هنا|<line>|<spoken", text):
         bad.append("فيه حوار ما انكتب — السكِل تكتب الحوار كامل")
     body = "\n".join(t for sc in scenes for _, t in sc["lines"])

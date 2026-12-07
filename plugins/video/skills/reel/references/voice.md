@@ -40,7 +40,8 @@ Rule of thumb: the voice is **cents per video**. Retakes (3–5 per line) are th
 
 ## Choosing the voice
 
-- Ask: male/female? Saudi dialect or MSA (فصحى)? Energetic or calm? Match BRAND.md tone.
+- Ask: male/female? Which dialect (Saudi, another Gulf country, Levantine, Egyptian) or MSA (فصحى)? Energetic or calm? Match BRAND.md tone.
+- The voice's locale matches the script's dialect: a Kuwaiti script needs `ar-KW-…`, an Egyptian one `ar-EG-…`. Voice ids per dialect are in `story/references/dialects/<dialect>.md`.
 - `--list` the provider, pick 2–3, make the first line with each (`VOICE_ID=… node voice.mjs`), let the user listen, keep one. Write it into BRAND.md (`Voice: azure ar-SA-HamedNeural`) so every reel sounds the same.
 - One voice per brand. Don't mix providers inside one reel.
 

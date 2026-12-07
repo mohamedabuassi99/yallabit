@@ -10,7 +10,7 @@
 
 ## Dialect
 - Write it how it's said, not how it's spelled in فصحى: «وش»، «ليش»، «يبغى/يبي»، «زين» (Saudi) · «شو»، «ليش»، «بدّي»، «منيح» (Levantine) · «إيه»، «ليه»، «عايز»، «كويس» (Egyptian).
-- Pick one dialect per character and keep it the whole story.
+- Pick one dialect per character and keep it the whole story. Word lists per dialect: `dialects/` (Gulf by country, Levantine, Egyptian, فصحى) and `saudi-voice.md`.
 - English words people actually say in Arabic stay in English (لابتوب، ميتنق، أوردر).
 
 ## Comedy
